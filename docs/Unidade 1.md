@@ -275,7 +275,7 @@ $$
 \omega&=2\pi f\\
 f_m&=\frac{1000\pi}{2\pi}=500\,\mathrm{Hz}\\
 BW&=2f_m=2\times500=1\,\mathrm{kHz}\\
-BW&=2\times1000\pi=2000\,\mathrm{rad/s}
+BW&=2\times1000\pi=2000\pi\,\mathrm{rad/s}
 \end{aligned}
 $$
 
@@ -405,7 +405,7 @@ $$
 ### Espectro FM
 
 $$
-\mathcal{F}\{\cos(\omega_0t)\}=A\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]
+\mathcal{F}\{A\cos(\omega_0t)\}=A\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]
 $$
 
 | Posição | Altura no desenho |
@@ -563,3 +563,43 @@ BW=2mf_m=2\times3\times1{,}5\,\mathrm{kHz}=9\,\mathrm{kHz}
 $
 
 O desenho original mostra também uma linha de quarta ordem. Ela não é incluída na aproximação de Carson; isso não significa que o espectro FM exato termine na terceira ordem.
+
+## Complementos para a lista de exercícios
+
+> Complemento bibliográfico, não transcrição de aula. Referência: Lathi e Ding, 4ª ed., seções 4.2–4.3 e 5.1–5.4. Os tópicos abaixo foram selecionados pelas questões 8, 10, 15 e 18–21 da Lista 1.
+
+### Índice de modulação pela envoltória
+
+Para AM convencional com mensagem senoidal e sem sobremodulação:
+
+$$
+E_{\max}=E_0(1+\mu),\qquad E_{\min}=E_0(1-\mu)
+$$
+
+$$
+\boxed{\mu=\frac{E_m}{E_0}=\frac{E_{\max}-E_{\min}}{E_{\max}+E_{\min}}}
+$$
+
+- $0\leq\mu<1$: modulação abaixo de 100%.
+- $\mu=1$: modulação de 100%; a envoltória toca zero.
+- $\mu>1$: sobremodulação; o detector de envoltória deixa de recuperar a mensagem sem distorção.
+
+### FM senoidal e classificação
+
+$$
+e(t)=E_0\cos[2\pi f_ct+\beta\sin(2\pi f_mt)]
+$$
+
+$$
+\beta=\frac{\Delta f}{f_m},\qquad f_{\min}=f_c-\Delta f,\qquad f_{\max}=f_c+\Delta f
+$$
+
+Se $\beta\ll1$, FM de faixa estreita; se $\beta\gg1$, FM de faixa larga. Carson estima $BW\approx2(\Delta f+f_m)$. A classificação intermediária não tem um limite universal rígido.
+
+Para um espectro determinado pela tabela de Bessel, a amplitude algébrica da componente de ordem $n$ é $E_0J_n(\beta)$; as frequências são $f_c\pm nf_m$. A ordem negativa obedece a $J_{-n}=(-1)^nJ_n$. Se o exercício fornece um limiar de módulo do coeficiente, usar a última ordem que atende ao limiar, não necessariamente a ordem de Carson.
+
+### Comparação AM e FM
+
+AM convencional varia a envoltória, tem $BW=2f_m$ para um tom e é sensível a ruído de amplitude. FM mantém a amplitude idealmente constante, permite limitação de amplitude no receptor e costuma exigir maior largura de banda em faixa larga. A escolha depende dos requisitos de ruído e banda do enlace.
+
+Para a potência média do FM ideal de amplitude constante, $P=E_0^2/(2Z)$. O fator 0,49 do exemplo de aula é uma aproximação por truncamento de componentes espectrais, não uma alteração da potência exata.

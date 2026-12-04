@@ -1,6 +1,6 @@
 # Unidade 2 — Sistemas de Transmissão de Dados
 
-> Transcrição das anotações do tablet, sem correções conceituais. Pontos a confirmar estão sinalizados entre colchetes.
+> Transcrição das anotações do tablet, sem correções conceituais. Complementos e correções autorizados são identificados no material.
 
 ## PCM (Pulse Code Modulation)
 
@@ -213,7 +213,7 @@ $$
 
 ## BER (Bit Error Rate)
 
-Todo sistema de comunicação tem $BER=10^{-6}$. Uma das variáveis de desempenho.
+A BER é uma variável de desempenho. Nas aulas, $BER=10^{-6}$ é uma meta de projeto utilizada nos exemplos, não um valor universal.
 
 ## Eficiência espectral
 
@@ -289,3 +289,71 @@ $$
 $$
 \boxed{\left(\frac{E_b}{N_0}\right)_{\mathrm{dB}}=13{,}53\,\mathrm{dB}}
 $$
+
+## Complementos para a lista de exercícios
+
+> Complemento bibliográfico restrito à Lista 2. Referência: Lathi e Ding, 4ª ed., seções 6.1, 6.2, 6.4, 7.2 e 7.7.
+
+### Etapas do PCM e tipos de modulação de pulsos
+
+~~~text
+Sinal analógico → filtro anti-aliasing → amostragem
+→ compressão (quando solicitada) → quantização → codificação binária
+~~~
+
+O filtro anti-aliasing limita a banda antes da amostragem. Amostrar em $f_s\geq 2f_{\max}$ evita sobreposição espectral para sinais limitados em banda; na prática, deixar margem para o filtro. A quantização aproxima a amplitude por um nível discreto; a codificação associa um código binário ao nível.
+
+| Tipo | Parâmetro variável dos pulsos |
+| --- | --- |
+| PAM | Amplitude |
+| PWM | Largura |
+| PPM | Posição temporal |
+| PCM | Palavra binária do nível quantizado |
+
+PAM, PWM e PPM aparecem nas questões 6–7 da lista; PCM é o processo estudado nesta unidade.
+
+### Quantização não uniforme — lei mu
+
+A compressão permite passos efetivos menores para sinais fracos. Para áudio normalizado entre −1 e +1, a lei mu e sua inversa são:
+
+$$
+y=\operatorname{sgn}(x)\frac{\ln(1+\mu|x|)}{\ln(1+\mu)}
+$$
+
+$$
+x=\operatorname{sgn}(y)\frac{(1+\mu)^{|y|}-1}{\mu}
+$$
+
+No trabalho da questão 19 foi usado $\mu=255$, 8 bits e 256 níveis. Depois da compressão, quantiza-se uniformemente; no receptor, decodifica-se e aplica-se a expansão. Ver [código MATLAB](../scr/questao19_pcm_awgn.m).
+
+### Multiplexação e largura de banda
+
+Na multiplexação por divisão de tempo (TDM), amostras de canais diferentes ocupam intervalos distintos no enlace. Para $N$ fontes iguais e desprezando bits extras de sincronização:
+
+$$
+R_{b,total}=Nmf_s
+$$
+
+Para PAM de $M$ níveis e pulsos ideais sem ISI, $R_s=R_b/\log_2 M$ e $BW_{\min}=R_s/2$.
+
+### Codificação de linha
+
+| Código | Representação | Sincronização e componente DC |
+| --- | --- | --- |
+| On-Off NRZ | 0 e +A durante todo o bit | Longas sequências iguais dificultam sincronização; pode ter DC |
+| Polar NRZ (NRZ-L) | −A e +A | Longas sequências iguais dificultam sincronização; DC depende dos dados |
+| RZ | Retorna a zero dentro do intervalo do bit | Mais transições; DC depende da variante |
+| Manchester | Transição no meio de cada bit | Facilita sincronização; DC idealmente nula |
+| Manchester diferencial | Transição central e codificação pela presença/ausência de transição inicial | Sincronização por transições; DC idealmente nula |
+
+A convenção de largura de banda deve seguir o enunciado. Para as questões 14, 17 e 18 da Lista 2, usa-se a aproximação dada: NRZ $B\approx R_b/2$, RZ e Manchester $B\approx R_b$. A tabela de aula anterior registra $R_b$ como referência de largura máxima para On-Off NRZ; não confundir com a largura mínima teórica $R_b/2$ de pulsos binários ideais.
+
+### BER e energia por bit
+
+$$
+BER=\frac{N_{\mathrm{erros}}}{N_{\mathrm{bits}}},\qquad N_{\mathrm{bits}}=R_bT
+$$
+
+A quantidade esperada de erros é $P_bN_{\mathrm{bits}}$; o resultado observado depende da realização do ruído. $E_b=P_r/R_b$ é a energia recebida por bit; $N_0$ é a densidade espectral de referência do ruído (DEP bilateral $N_0/2$).
+
+A expressão $SNR_q=6{,}02m+1{,}76$ dB deduzida na aula vale para quantização uniforme ideal de senoide em escala completa, sob a aproximação usual de erro uniforme.

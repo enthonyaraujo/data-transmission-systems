@@ -73,7 +73,7 @@ $$
 
 Mapeamento binário natural, completado em ordem crescente conforme os seis primeiros rótulos das anotações. Não se trata de mapeamento Gray.
 
-À medida que aumenta o nível, mais próximo fica e mais difícil fica de distinguir, ou seja, mais ruído. A distância entre pontos é indicada por $d$.
+À medida que aumenta a ordem de modulação, mantendo a energia média, os pontos tendem a ficar mais próximos e mais difíceis de distinguir sob o mesmo nível de ruído. A distância entre pontos é indicada por $d$.
 
 **ASK:** dois pontos no eixo positivo, o bit 1 mais próximo da origem e o bit 0 mais afastado.
 
@@ -232,8 +232,10 @@ Sem conformação, transições abruptas geram altas frequências.
 ### Cosseno levantado
 
 $$
-g_{RC}(t)=\frac{\operatorname{sinc}(t/T_S)\cos(\alpha\pi t/T_S)}{1-(\alpha2t/T_S)^2}
+g_{RC}(t)=\frac{\operatorname{sinc}(\pi t/T_S)\cos(\alpha\pi t/T_S)}{1-(\alpha2t/T_S)^2}
 $$
+
+Nesta expressão, $\operatorname{sinc}(x)=\sin(x)/x$, conforme a Unidade 2, com valor limite 1 em $x=0$.
 
 ### Roll-off e largura de banda
 
@@ -284,10 +286,10 @@ $$
 Considere um pulso $p(t)$ recebido em AWGN. O filtro que maximiza a relação sinal-ruído no instante de amostragem é o filtro casado:
 
 $$
-h_{MF}(t)=Kp^*(t-T_S)
+h_{MF}(t)=Kp^*(T_S-t)
 $$
 
-Para os sinais:
+Para sinais reais:
 
 $$
 p^*(t)=p(t)
@@ -322,3 +324,154 @@ $$
 - Filtro de transmissão: controla largura de banda e formação do pulso.
 - Filtro de recepção: maximiza SNR e prepara decisão.
 - Tx + canal + Rx: minimiza ISI.
+
+## Complementos para a lista de exercícios da Unidade 3
+
+> Complementos bibliográficos, não transcrições adicionais de aula. Referência: Lathi e Ding, 4ª ed., seções 7.3, 7.6–7.9, 10.1–10.3 e 10.6. Seleção baseada na [Lista 3](Lista-Exercicios-Un3.md).
+
+### Constelação, energia e largura de banda
+
+Um símbolo complexo $z=I+jQ$ tem amplitude e fase dadas por:
+
+$$
+|z|=\sqrt{I^2+Q^2},\qquad \theta=\operatorname{atan2}(Q,I)
+$$
+
+Em M-PSK, com raio $A$, $\theta_k=\theta_0+2\pi k/M$. A decisão escolhe o ponto mais próximo do sinal recebido. No código Gray, pontos vizinhos diferem por um bit; um mapeamento circular possível para PSK é o Gray refletido, $g=k\oplus\lfloor k/2\rfloor$ (com XOR bit a bit). A fase inicial e o sentido precisam ser definidos.
+
+Para M-PAM (banda-base) usam-se $M$ amplitudes reais; para M-QAM quadrada, $\sqrt M$ níveis em cada eixo. As energias e taxas estão relacionadas por:
+
+$$
+m=\log_2 M,\quad R_b=mR_S,\quad E_s=mE_b
+$$
+
+$$
+P_r=R_bE_b=R_SE_s,\quad \eta=\frac{R_b}{BW}
+$$
+
+Em banda-base, $B=(1+\alpha)R_S/2$; em banda passante, $B=(1+\alpha)R_S$. Aumentar $M$ permite mais bits por símbolo, mas tende a reduzir a distância entre pontos para a mesma energia média e exigir maior SNR para preservar a taxa de erros.
+
+Para FSK binária, usando a estimativa de Carson do livro (banda de mensagem aproximada por $R_b$):
+
+$$
+\Delta f=\frac{|f_1-f_0|}{2},\quad BW\approx2(\Delta f+R_b)
+$$
+
+A largura real depende do formato dos pulsos e da definição de banda.
+
+### Probabilidade de erro em AWGN
+
+Use as fórmulas fornecidas no enunciado quando houver. Para os exercícios que não fornecem expressão, as relações abaixo são para símbolos equiprováveis, detecção coerente ideal, sem ISI, e Gray nas aproximações de BER M-árias.
+
+$$
+\gamma_b=\frac{E_b}{N_0},\qquad \gamma_s=\frac{E_s}{N_0}=m\gamma_b
+$$
+
+$$
+Q(x)=\frac12\operatorname{erfc}\left(\frac{x}{\sqrt2}\right)
+$$
+
+BPSK e QPSK Gray:
+
+$$
+P_b=\frac12\operatorname{erfc}(\sqrt{\gamma_b})
+$$
+
+M-PAM ou M-ASK coerente com níveis simétricos igualmente espaçados (aproximação Gray):
+
+$$
+P_b\approx\frac{M-1}{Mm}\operatorname{erfc}
+\left(\sqrt{\frac{3m}{M^2-1}\gamma_b}\right)
+$$
+
+M-PSK para $M\geq4$, aproximação de vizinhos mais próximos:
+
+$$
+P_b\approx\frac1m\operatorname{erfc}
+\left(\sqrt{m\gamma_b}\sin\frac{\pi}{M}\right)
+$$
+
+M-QAM quadrada (por exemplo, 16, 64, 256), com Gray:
+
+$$
+P_b\approx\frac{2}{m}\left(1-\frac1{\sqrt M}\right)
+\operatorname{erfc}\left(\sqrt{\frac{3m\gamma_b}{2(M-1)}}\right)
+$$
+
+Para a probabilidade de erro de **símbolo**, não confundir com BER:
+
+$$
+u=Q\left(\sqrt{\frac{3\gamma_s}{M-1}}\right)
+$$
+
+$$
+P_e=1-\left[1-2\left(1-\frac1{\sqrt M}\right)u\right]^2
+$$
+
+A última expressão é para QAM quadrada. Aumentar em 1 bit/símbolo pode produzir ordem não quadrada; a fórmula não deve ser aplicada automaticamente a uma constelação retangular ou cruzada (questão 2).
+
+Para obter a energia mínima a partir da BER, isolar $\gamma_b$ com $\operatorname{erfc}^{-1}$. Exemplo para QPSK:
+
+$$
+\gamma_b=[\operatorname{erfc}^{-1}(2P_b)]^2
+$$
+
+Converter para dB: $10\log_{10}(\gamma_b)$. Em Python, pode-se usar scipy.special.erfc e erfcinv; em MATLAB, erfc e erfcinv.
+
+### Balanço de enlace
+
+A BER determina a energia necessária na entrada do receptor:
+
+$$
+P_{r,\min}=\gamma_{b,\min}R_bN_0
+$$
+
+$$
+P_{r,\mathrm{dBm}}=10\log_{10}\frac{P_r}{10^{-3}}
+$$
+
+$$
+P_{t,\mathrm{dBm}}=P_{r,\mathrm{dBm}}+L_p+L_{ad}+M_p-G_t-G_r
+$$
+
+$L_p$: perda de propagação; $L_{ad}$: perdas adicionais; $M_p$: margem de projeto (dB); $G_t,G_r$: ganhos das antenas (dBi). Para cabo com atenuação $a$ em dB/km e sem outras perdas, $d_{\max}=(P_{t,\mathrm{dBm}}-P_{r,\min,\mathrm{dBm}})/a$.
+
+### Critério de Nyquist para ISI nula
+
+Para a resposta equivalente normalizada $g(t)$:
+
+$$
+g(kT_S)=
+\begin{cases}
+1,&k=0\\
+0,&k\ne0
+\end{cases}
+$$
+
+Assim, mesmo se pulsos vizinhos se sobrepõem no tempo, sua contribuição é nula no instante correto de decisão. Na expressão de $y(mT_S)$ estudada em aula, a soma de ISI desaparece.
+
+### Roll-off, RC e RRC
+
+O fator $\alpha$ varia de 0 a 1. Um valor menor economiza banda; um maior permite transições espectrais mais suaves e, para cosseno levantado ideal, pulsos com caudas temporais que decaem mais rapidamente que o sinc ideal de $\alpha=0$. A escolha depende da banda e da tolerância a erros de sincronização.
+
+Em um canal ideal, dois filtros raiz de cosseno levantado (RRC) iguais, um no transmissor e outro casado no receptor, produzem a resposta cosseno levantado (RC):
+
+$$
+H_{RRC}(f)H_{RRC}(f)=H_{RC}(f)
+$$
+
+Isso combina conformação de pulso e filtragem casada, satisfazendo Nyquist no instante correto. Um canal dispersivo altera a resposta equivalente, podendo introduzir ISI; o filtro casado sozinho não garante a sua eliminação.
+
+### Diagrama de olho
+
+O diagrama de olho é obtido sobrepondo segmentos do sinal recebido sincronizados ao período do símbolo. A abertura vertical indica margem contra perturbações de amplitude, e a horizontal indica tolerância a erro de temporização. Maior fechamento indica menor margem de decisão; a amostragem deve ocorrer perto do centro da abertura máxima. A BER não é determinada somente pela abertura sem conhecer o ruído.
+
+### Filtro casado e SNR
+
+Para pulso $p(t)$ de duração $T_S$, em AWGN com DEP bilateral $N_0/2$:
+
+$$
+h_{MF}(t)=Kp^*(T_S-t)
+$$
+
+A energia do pulso é acumulada por correlação no instante ótimo $T_S$. Para BPSK ideal, a SNR na saída da amostra é $2E_b/N_0$. A filtragem casada maximiza essa relação, mas não substitui a condição de Nyquist para ausência de ISI.
