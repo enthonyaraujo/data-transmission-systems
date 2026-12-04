@@ -92,6 +92,10 @@ $$
 
 $m_p$: amplitude de pico. [Conferir MHz escrito no item a, pois o enunciado informa Hz.]
 
+### Conferência de unidades — proposta de revisão
+
+O enunciado fornece uma largura de banda de 100 Hz, logo a frequência mínima de amostragem é 200 Hz, e não 200 MHz. Com 10 bits por amostra, a taxa é 2.000 bit/s, como já consta no item c.
+
 ---
 
 ## Questão 4
@@ -221,6 +225,10 @@ Quando ocorre o aliasing? Explique
 
 O aliasing ocorre quando duas frequências se sobrepõem, ou seja, quando $f_N<2f_{\max}$, quando não respeita a frequência de Nyquist.
 
+### Conferência de notação — proposta de revisão
+
+A condição de aliasing é que a frequência de amostragem efetivamente utilizada seja inferior ao dobro da frequência máxima do sinal. O símbolo f_N, adotado nas aulas para a frequência de Nyquist, representa justamente esse dobro; a desigualdade do manuscrito deve ser lida com f_s no lugar de f_N.
+
 ---
 
 ## Questão 9
@@ -263,6 +271,10 @@ f_s\geq2B_{ef}=\frac{1}{W}
 $$
 
 Na prática, escolher uma taxa superior ao mínimo permite uma faixa de transição para o filtro. Como o pulso retangular não tem banda estritamente limitada, a reconstrução baseada na primeira passagem por zero é aproximada, conforme a hipótese do enunciado.
+
+### Conferência de definição — proposta de revisão
+
+A integral utilizada no manuscrito corresponde ao pulso retangular igual a 1 dentro do intervalo de −W a W e igual a 0 fora dele, o inverso dos valores registrados na primeira expressão. O resultado final de 1/W Hz permanece coerente com essa integral e a hipótese de largura de banda efetiva do enunciado.
 
 ---
 
@@ -565,6 +577,10 @@ $$
 
 A taxa de 64 kbps é inferior a essa capacidade. Manchester ocupa apenas 64 dos 300 kHz disponíveis, portanto a perda de eficiência em relação ao NRZ é aceitável. Se a economia de banda fosse o requisito principal, NRZ seria preferível.
 
+### Conferência de unidades — proposta de revisão
+
+A largura de banda de 64 kHz deve ser comparada à largura de banda disponível de 300 kHz. Já a taxa de 64 kbps deve ser comparada à capacidade de Shannon de aproximadamente 1,8 Mbps. Ambos os limites são satisfeitos; não se comparam diretamente kHz e Mbps.
+
 ---
 
 ## Questão 18
@@ -615,6 +631,10 @@ $$
 O enlace satisfaz.
 
 **d)** Manchester melhora o sincronismo e elimina o DC ideal, pagando por isso com maior largura de banda.
+
+### Conferência de unidades — proposta de revisão
+
+A capacidade de Shannon calculada é aproximadamente 8,15 Mbps, e a taxa máxima com Manchester é aproximadamente 2 Mbps. A conclusão de viabilidade permanece, pois 1,2 Mbps é inferior aos dois limites.
 
 ---
 
