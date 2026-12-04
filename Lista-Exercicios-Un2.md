@@ -225,16 +225,6 @@ O aliasing ocorre quando duas frequências se sobrepõem, ou seja, quando $f_N<2
 
 ## Questão 9
 
-### Complemento de resolução — elaborado por IA
-
-**Precauções contra aliasing:** antes do amostrador, utilizar um filtro passa-baixa anti-aliasing que limite o espectro à banda efetiva adotada; escolher uma frequência de amostragem que respeite Nyquist.
-
-$$
-f_s\geq2B_{ef}=\frac{1}{W}
-$$
-
-Na prática, escolher uma taxa superior ao mínimo permite uma faixa de transição para o filtro. Como o pulso retangular não tem banda estritamente limitada, a reconstrução baseada na primeira passagem por zero é aproximada, conforme a hipótese do enunciado.
-
 Seja $x(t)=\Pi\left(\frac{t}{2W}\right)$. Determine o valor mínimo da frequência de amostragem, sabendo que a primeira passagem de X(f) por zero define a largura de banda mínima de x(t), sem que isso se introduza distorção apreciável nesse sinal relativamente à sua forma original. Quais precauções que se devem tomar para que possa evitar o efeito perturbador com caráter de distorção provocado pelo fenômeno aliasing?
 
 ### Resolução manuscrita
@@ -264,23 +254,19 @@ $$
 
 [Conferir os sinais e o W no denominador da etapa intermediária. A parte sobre precauções não foi respondida no manuscrito.]
 
+### Complemento de resolução — elaborado por IA
+
+**Precauções contra aliasing:** antes do amostrador, utilizar um filtro passa-baixa anti-aliasing que limite o espectro à banda efetiva adotada; escolher uma frequência de amostragem que respeite Nyquist.
+
+$$
+f_s\geq2B_{ef}=\frac{1}{W}
+$$
+
+Na prática, escolher uma taxa superior ao mínimo permite uma faixa de transição para o filtro. Como o pulso retangular não tem banda estritamente limitada, a reconstrução baseada na primeira passagem por zero é aproximada, conforme a hipótese do enunciado.
+
 ---
 
 ## Questão 10
-
-### Complemento de resolução — elaborado por IA
-
-**a)** O filtro desconhecido deve ser passa-baixa (anti-aliasing), seguindo o método de amostragem da Unidade 2. A frequência de corte precisa preservar a maior frequência útil e limitar as componentes que possam gerar aliasing:
-
-$$
-f_b\leq f_c\leq\frac{f_s}{2}=\frac{3f_b}{2}
-$$
-
-$$
-100\,\mathrm{kHz}\leq f_c\leq150\,\mathrm{kHz}
-$$
-
-Um filtro de primeira ordem real não elimina completamente as componentes acima do corte; o intervalo é a condição teórica adotada no exercício.
 
 No diagrama de blocos abaixo, é apresentado um sistema responsável por realizar a digitalização de um sinal x(t), cujo espectro de frequência é dado:
 
@@ -311,6 +297,20 @@ f_s&=(1+0{,}5)f_N=1{,}5\times200=300\,\mathrm{kHz}
 $$
 
 [O tipo de filtro não está escrito expressamente na resolução.]
+
+### Complemento de resolução — elaborado por IA
+
+**a)** O filtro desconhecido deve ser passa-baixa (anti-aliasing), seguindo o método de amostragem da Unidade 2. A frequência de corte precisa preservar a maior frequência útil e limitar as componentes que possam gerar aliasing:
+
+$$
+f_b\leq f_c\leq\frac{f_s}{2}=\frac{3f_b}{2}
+$$
+
+$$
+100\,\mathrm{kHz}\leq f_c\leq150\,\mathrm{kHz}
+$$
+
+Um filtro de primeira ordem real não elimina completamente as componentes acima do corte; o intervalo é a condição teórica adotada no exercício.
 
 ---
 
@@ -353,23 +353,6 @@ $$
 
 ## Questão 13
 
-### Complemento de resolução — elaborado por IA
-
-**b) Continuação:** somando o ruído de quantização calculado no manuscrito ao ruído adicional, assumindo contribuições de potência aditivas:
-
-$$
-\begin{aligned}
-P_{N,total}&=1{,}9868\times10^{-8}+0{,}001\\
-&=0{,}001000019868\,\mathrm{W}\\
-SNR_{total}&=\frac{0{,}5}{0{,}001000019868}\\
-&\approx499{,}99\\
-SNR_{total,dB}&=10\log_{10}(499{,}99)\\
-&\approx26{,}99\,\mathrm{dB}
-\end{aligned}
-$$
-
-O ruído adicional domina o ruído de quantização neste caso.
-
 Um sistema PCM utiliza uma taxa de amostragem de 32 kHz e 12 bits por amostra para codificar um sinal de voz com uma largura de banda de 10 kHz. Sabendo que o sinal é uniformemente quantizado, responda às seguintes perguntas:
 
 a) Calcule a relação sinal-ruído (SNR) teórica, em dB, devido ao ruído de quantização.
@@ -393,6 +376,23 @@ P_N&=\frac{P_s}{SNR_q}=\frac{0{,}5}{25165824}=1{,}9868\times10^{-8}\,\mathrm{W}
 $$
 
 [O cálculo do SNR total ainda não foi concluído.]
+
+### Complemento de resolução — elaborado por IA
+
+**b) Continuação:** somando o ruído de quantização calculado no manuscrito ao ruído adicional, assumindo contribuições de potência aditivas:
+
+$$
+\begin{aligned}
+P_{N,total}&=1{,}9868\times10^{-8}+0{,}001\\
+&=0{,}001000019868\,\mathrm{W}\\
+SNR_{total}&=\frac{0{,}5}{0{,}001000019868}\\
+&\approx499{,}99\\
+SNR_{total,dB}&=10\log_{10}(499{,}99)\\
+&\approx26{,}99\,\mathrm{dB}
+\end{aligned}
+$$
+
+O ruído adicional domina o ruído de quantização neste caso.
 
 ---
 
@@ -478,22 +478,6 @@ $m_p$: valor de pico. Selecionado $m=9$.
 
 ## Questão 17
 
-### Complemento de resolução — elaborado por IA
-
-**c)** Escolher Manchester se a prioridade for o sincronismo e a ausência de componente DC ideal. A transição no meio de cada bit auxilia a recuperação do relógio. Para a taxa mínima calculada, os três códigos são viáveis:
-
-| Código | Banda aproximada para 64 kbps | Eficiência aproximada |
-| --- | ---: | ---: |
-| NRZ | 32 kHz | 2 bit/s/Hz |
-| RZ | 64 kHz | 1 bit/s/Hz |
-| Manchester | 64 kHz | 1 bit/s/Hz |
-
-$$
-C=300\times10^3\log_2(1+63{,}1)\approx1{,}8\,\mathrm{Mbps}
-$$
-
-A taxa de 64 kbps é inferior a essa capacidade. Manchester ocupa apenas 64 dos 300 kHz disponíveis, portanto a perda de eficiência em relação ao NRZ é aceitável. Se a economia de banda fosse o requisito principal, NRZ seria preferível.
-
 Uma empresa deseja transmitir voz digitalizada utilizando PCM em um enlace cabeado que possui largura de banda física limitada a 300 kHz. O sistema PCM deverá operar com:
 
 - Faixa de áudio da voz até 4 kHz
@@ -565,6 +549,22 @@ Logo todos os 3 são viáveis para essa configuração.
 
 **c)** Pendente — sem resolução manuscrita.
 
+### Complemento de resolução — elaborado por IA
+
+**c)** Escolher Manchester se a prioridade for o sincronismo e a ausência de componente DC ideal. A transição no meio de cada bit auxilia a recuperação do relógio. Para a taxa mínima calculada, os três códigos são viáveis:
+
+| Código | Banda aproximada para 64 kbps | Eficiência aproximada |
+| --- | ---: | ---: |
+| NRZ | 32 kHz | 2 bit/s/Hz |
+| RZ | 64 kHz | 1 bit/s/Hz |
+| Manchester | 64 kHz | 1 bit/s/Hz |
+
+$$
+C=300\times10^3\log_2(1+63{,}1)\approx1{,}8\,\mathrm{Mbps}
+$$
+
+A taxa de 64 kbps é inferior a essa capacidade. Manchester ocupa apenas 64 dos 300 kHz disponíveis, portanto a perda de eficiência em relação ao NRZ é aceitável. Se a economia de banda fosse o requisito principal, NRZ seria preferível.
+
 ---
 
 ## Questão 18
@@ -619,6 +619,24 @@ O enlace satisfaz.
 ---
 
 ## Questão 19
+
+[TRABALHO em trio (no máximo)] Utilizando o Matlab ou scilab, queremos transmitir digitalmente um sinal de áudio mediante um sistema em banda base, utilizando modulação PCM e codificação de linha. Os primeiros blocos representam um conversor analógico-digital. O bloco quantizador mapeia as amostras em tempo discreto do sinal de voz para um alfabeto infinito (níveis de quantização). O codificador associa a cada símbolo discreto do quantizador uma palavra binária. Cabe ao bloco mapeador associar a cada bit um valor de tensão transformando-o no sinal em banda básica. Este valor depende da codificação de linha que será utilizada. Neste experimento, será usado codificação polar em que o bit 1 será mapeado no valor de +1 V e o bit 0 no valor de -1 V. Considere na saída uma amostra por bit. O bloco que representa o Canal AWGN (Additive White Gaussian Noise) introduz degradação pelo ruído branco, sendo que a degradação varia de acordo com a relação sinal-ruído. O bloco Detector deve, a partir do sinal recebido, estimar quais foram os bits transmitidos. Para este experimento, o critério de decisão é o seguinte: se o símbolo recebido for maior ou igual a zero, decide-se pelo bit 1, caso contrário, decide-se pelo bit 0. Finalmente, o Decodificador mapeia cada palavra binária de volta ao valor correspondente utilizado pelo quantizador. Tenha em consideração as seguintes informações:
+
+- Utilize a função “audioread()” para obter o sinal amostrado. Use 8 bits/amostra na conversão analógico-digital.
+
+- Aplique quantização não-uniforme dada pela lei µ.
+
+- Calcule a BER para a razão entre a potência do sinal e a potência do ruído (SNR- Signal-to-Noise Ratio ) variando de 0 a 15dB, em passos de 1 dB. Plote o gráfico da BER em função da SNR.
+
+```text
+Sinal analógico amostrado → Quantizador → Codificador → Mapeador
+                                                            ↓
+Sinal recebido ← Decodificador ← Detector ← Canal AWGN
+```
+
+### Resolução manuscrita
+
+> Pendente — sem resolução manuscrita identificada.
 
 ### Complemento de resolução — elaborado por IA
 
@@ -686,23 +704,5 @@ audiowrite('audio_recuperado_15dB.wav', x_rx*pico, fs);
 A saída da tabela contém também as BER iguais a zero; elas não aparecem na escala logarítmica do gráfico. Isso significa que nenhum erro foi observado naquela simulação finita, não que a probabilidade de erro seja exatamente zero. O áudio salvo corresponde à última SNR (15 dB).
 
 **Validação ainda necessária:** fornecer um arquivo de áudio real, executar em MATLAB e conferir o gráfico, os 16 valores de BER e o áudio recuperado. Não foram produzidos resultados experimentais fictícios.
-
-[TRABALHO em trio (no máximo)] Utilizando o Matlab ou scilab, queremos transmitir digitalmente um sinal de áudio mediante um sistema em banda base, utilizando modulação PCM e codificação de linha. Os primeiros blocos representam um conversor analógico-digital. O bloco quantizador mapeia as amostras em tempo discreto do sinal de voz para um alfabeto infinito (níveis de quantização). O codificador associa a cada símbolo discreto do quantizador uma palavra binária. Cabe ao bloco mapeador associar a cada bit um valor de tensão transformando-o no sinal em banda básica. Este valor depende da codificação de linha que será utilizada. Neste experimento, será usado codificação polar em que o bit 1 será mapeado no valor de +1 V e o bit 0 no valor de -1 V. Considere na saída uma amostra por bit. O bloco que representa o Canal AWGN (Additive White Gaussian Noise) introduz degradação pelo ruído branco, sendo que a degradação varia de acordo com a relação sinal-ruído. O bloco Detector deve, a partir do sinal recebido, estimar quais foram os bits transmitidos. Para este experimento, o critério de decisão é o seguinte: se o símbolo recebido for maior ou igual a zero, decide-se pelo bit 1, caso contrário, decide-se pelo bit 0. Finalmente, o Decodificador mapeia cada palavra binária de volta ao valor correspondente utilizado pelo quantizador. Tenha em consideração as seguintes informações:
-
-- Utilize a função “audioread()” para obter o sinal amostrado. Use 8 bits/amostra na conversão analógico-digital.
-
-- Aplique quantização não-uniforme dada pela lei µ.
-
-- Calcule a BER para a razão entre a potência do sinal e a potência do ruído (SNR- Signal-to-Noise Ratio ) variando de 0 a 15dB, em passos de 1 dB. Plote o gráfico da BER em função da SNR.
-
-```text
-Sinal analógico amostrado → Quantizador → Codificador → Mapeador
-                                                            ↓
-Sinal recebido ← Decodificador ← Detector ← Canal AWGN
-```
-
-### Resolução manuscrita
-
-> Pendente — sem resolução manuscrita identificada.
 
 ---
