@@ -1,6 +1,6 @@
 # Unidade 1 — Sistemas de Transmissão de Dados
 
-> Transcrição das anotações do tablet. As fórmulas e os resultados foram mantidos conforme o original; observações entre colchetes indicam pontos a confirmar. Os desenhos foram representados em texto ou tabelas.
+> Transcrição das anotações do tablet. As fórmulas e os resultados seguem as anotações de aula, com ajustes algébricos e de unidades autorizados pelo aluno. Os desenhos foram representados em texto ou tabelas.
 
 ## Sistema de transmissão de dados
 
@@ -150,10 +150,8 @@ e(t)=E_0[1+\mu\cos(\omega_mt)]\cos(\omega_0t)
 $$
 
 $$
-e(t)=E_0\cos(\omega_0t)+\mu E_0\cos(\omega_0t)+\cos(\omega_mt)
+e(t)=E_0\cos(\omega_0t)+\mu E_0\cos(\omega_0t)\cos(\omega_mt)
 $$
-
-> [Conferir o último termo e o sinal de soma da linha acima, página 4.]
 
 $$
 \begin{aligned}
@@ -172,14 +170,12 @@ P=\frac{\text{Valor eficaz}^2}{\text{Impedância}}=\frac{\left(\frac{\text{Ampli
 $$
 
 $$
-P_0=\frac{E_0^2}{2/Z}
+P_0=\frac{E_0^2}{2Z}
 $$
 
 $$
-P_{BLS}=\frac{\mu^2 E_0^2}{8/Z},\qquad P_{BLI}=\frac{\mu^2 E_0^2}{8/Z}
+P_{BLS}=\frac{\mu^2 E_0^2}{8Z},\qquad P_{BLI}=\frac{\mu^2 E_0^2}{8Z}
 $$
-
-> [Conferir a escrita de $2/Z$ e $8/Z$ nos denominadores da página 5.]
 
 Potência média da onda modulada ($Z=1\,\Omega$):
 
@@ -317,7 +313,7 @@ e modulada ─→ Elemento não linear c(t) ─→ e1(t) ─→ Filtro passa-bai
 O filtro só deixa passar as frequências da mensagem. Após o filtro passa-baixa:
 
 $$
-e_{\mathrm{recuperado}}(t)=\frac{C_1E_0}{2}+\frac{C_1\mu E_0\cos(-\omega_mt)}{2}+\frac{C_1\mu E_0\cos(\omega_mt)}4
+e_{\mathrm{recuperado}}(t)=\frac{C_1E_0}{2}+\frac{C_1\mu E_0\cos(-\omega_mt)}{4}+\frac{C_1\mu E_0\cos(\omega_mt)}4
 $$
 
 $$
@@ -329,11 +325,17 @@ Função par.
 $$
 \begin{aligned}
 e_{\mathrm{recuperado}}(t)={}&\underbrace{\frac{C_1E_0}{2}}_{\text{Componente DC}}\\
-&+\underbrace{\frac{C_1\mu E_0\cos(\omega_mt)}2+\frac{C_1\mu E_0\cos(\omega_mt)}4}_{\text{Informação}}
+&+\underbrace{\frac{C_1\mu E_0\cos(\omega_mt)}4+\frac{C_1\mu E_0\cos(\omega_mt)}4}_{\text{Informação}}
 \end{aligned}
 $$
 
-> [Conferir coeficiente do segundo termo na página 9.]
+Na representação em que a portadora e as duas bandas laterais são convertidas para banda-base pelo mesmo fator $C_1/2$, as duas contribuições da mensagem são iguais. Somando-as, obtém-se:
+
+$
+e_{\mathrm{recuperado}}(t)=\frac{C_1E_0}{2}+\frac{C_1\mu E_0}{2}\cos(\omega_mt)
+$
+
+> Ajuste algébrico autorizado na revisão: o denominador 2 de uma das parcelas laterais foi substituído por 4, sob essa hipótese de demodulação. A expansão extensa do quadro foi omitida conforme solicitado.
 
 Circuito de modulação (representação textual):
 
@@ -447,7 +449,7 @@ Uma portadora cossenoidal de 100 MHz e 200 Vpp é modulada em frequência com de
 **a) O índice de modulação.**
 
 $$
-\beta=\frac{\Delta f}{f_m}=\frac{75K}{15K}=5\,\mathrm{Hz/V}
+\beta=\frac{\Delta f}{f_m}=\frac{75\,\mathrm{kHz}}{15\,\mathrm{kHz}}=5
 $$
 
 **b) A constante do circuito modulador.**
@@ -468,7 +470,7 @@ $$
 P_m=\frac{(V_{ef})^2}{Z}=\frac{0{,}49E_0^2}{Z}=\frac{0{,}49\times100^2}{1}=4{,}9\,\mathrm{kW}
 $$
 
-> [A unidade Hz/V do índice e a escrita das frequências foram mantidas/conferir no original, páginas 11–12.]
+O índice $\beta$ é adimensional; a constante $K_f$ é expressa em kHz/V. A potência de 4,9 kW utiliza a aproximação $P_m=0{,}49E_0^2/Z$ registrada em aula.
 
 ### Demodulação FM
 
@@ -554,6 +556,10 @@ $$
 | $J_2(2)$ | 0,35 | $0{,}35\pi\times5$ |
 | $J_3(2)$ | 0,13 | $0{,}13\pi\times5$ |
 
-No gráfico, há impulsos em $\omega_0$, $\omega_0\pm\omega_m$, $\omega_0\pm2\omega_m$, $\omega_0\pm3\omega_m$ e $\omega_0+4\omega_m$. Os impulsos inferiores de ordem 1 e 3 estão desenhados abaixo do eixo.
+Para a aproximação de Carson adotada neste exemplo ($m=3$), representam-se os impulsos em $\omega_0$, $\omega_0\pm\omega_m$, $\omega_0\pm2\omega_m$ e $\omega_0\pm3\omega_m$. Os impulsos inferiores de ordem 1 e 3 têm coeficientes negativos.
 
-> [Conferir a última linha espectral de ordem 4, página 14; o cálculo anotado vai até ordem 3.]
+$
+BW=2mf_m=2\times3\times1{,}5\,\mathrm{kHz}=9\,\mathrm{kHz}
+$
+
+O desenho original mostra também uma linha de quarta ordem. Ela não é incluída na aproximação de Carson; isso não significa que o espectro FM exato termine na terceira ordem.

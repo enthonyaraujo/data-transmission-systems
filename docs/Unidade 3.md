@@ -1,6 +1,6 @@
 # Unidade 3 — Sistemas de Transmissão de Dados
 
-> Transcrição das anotações do tablet. Pontos a conferir estão sinalizados; não foram adicionadas resoluções ou correções externas.
+> Transcrição das anotações do tablet. Inclui ajustes de notação, cálculos e mapeamento autorizados pelo aluno, seguindo as anotações.
 
 | | Analógica | Digital |
 | :--- | :---: | :---: |
@@ -37,14 +37,12 @@ Inverte a fase.
 
 $$
 \begin{aligned}
-\text{Bit 1}&\rightarrow A\cos(2\pi f_1)\\
-\text{Bit 0}&\rightarrow A\cos(2\pi f_2)
+\text{Bit 1}&\rightarrow A\cos(2\pi f_1t)\\
+\text{Bit 0}&\rightarrow A\cos(2\pi f_2t)
 \end{aligned}
 $$
 
 $f$ muda. O desenho mostra trechos de frequência maior e menor.
-
-> [Conferir a ausência de $t$ nas duas expressões manuscritas de FSK, página 2.]
 
 ### Constelações
 
@@ -62,7 +60,7 @@ $$
 M=2^m,\qquad m=\log_2(M),\qquad m=3
 $$
 
-| Posição angular no desenho | Rótulo manuscrito |
+| Posição angular | Rótulo binário |
 | :---: | :---: |
 | 0° | `000` |
 | 45° | `001` |
@@ -70,10 +68,10 @@ $$
 | 135° | `011` |
 | 180° | `100` |
 | 225° | `101` |
-| 270° | `100` |
-| 315° | [Sem rótulo visível] |
+| 270° | `110` |
+| 315° | `111` |
 
-> [Rótulo repetido e ponto sem rótulo em 315° confirmados na revisão; mapeamento definitivo ainda não informado.]
+Mapeamento binário natural, completado em ordem crescente conforme os seis primeiros rótulos das anotações. Não se trata de mapeamento Gray.
 
 À medida que aumenta o nível, mais próximo fica e mais difícil fica de distinguir, ou seja, mais ruído. A distância entre pontos é indicada por $d$.
 
@@ -126,14 +124,12 @@ Na modulação 4-PSK, utiliza-se o mapeamento Gray e a fase inicial do símbolo 
 
 $$
 \begin{aligned}
-00&:\quad135-45=55^\circ\\
+00&:\quad100-45=55^\circ\\
 01&:\quad135-100=35^\circ
 \end{aligned}
 $$
 
-No desenho, o símbolo recebido está a 100°. O resultado de 35° está circulado.
-
-> [Divergência na primeira subtração da página 3 identificada e confirmada na revisão; expressão manuscrita preservada.]
+No desenho, o símbolo recebido está a 100°. O menor afastamento angular é 35°, em relação ao símbolo de 135°. Portanto, os bits estimados são `01`.
 
 ## Interferência intersimbólica (18/11/26)
 
@@ -183,10 +179,8 @@ g(t)=g_T(t)*h_c(t)*g_R(t)
 $$
 
 $$
-y(t)=\sum_{k=0}^{n}a_kg(t-T_S)+n_0(t)
+y(t)=\sum_{k=0}^{n}a_kg(t-kT_S)+n_0(t)
 $$
-
-> [Conferir se há um $k$ omitido no argumento de $g(t-T_S)$ na página 5.]
 
 O receptor toma a decisão no instante $t=mT_S$.
 
