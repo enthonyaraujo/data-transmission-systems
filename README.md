@@ -54,10 +54,6 @@ Para MATLAB, abra a pasta src, coloque audio.wav nessa pasta e execute questao19
 
 LATHI, B. P.; DING, Zhi. Sistemas de Comunicações Analógicos e Digitais Modernos. 4ª ed. LTC, 2012 (reimpressão de 2019). Seções utilizadas: capítulos 1, 4, 5 e 6; seções 7.2, 7.3 e 7.6–7.9; seções 10.1–10.3 e 10.6. A obra é referência complementar, não um substituto do conteúdo ministrado. O PDF não é distribuído neste repositório.
 
-## Pendências
-
-A lista da Unidade 3 foi transcrita e suas resoluções teóricas serão desenvolvidas em etapa posterior. As divergências ainda sinalizadas nas listas anteriores permanecem sujeitas à conferência. A questão 19 da Unidade 2 tem código fornecido pelo grupo, mas a validação experimental depende da execução com áudio real.
-
 ## Contexto acadêmico
 
 - Instituição: UFERSA
