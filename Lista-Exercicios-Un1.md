@@ -2,7 +2,7 @@
 
 Universidade Federal Rural do Semi-Árido (UFERSA) — STD — Professor Francisco Segundo.
 
-> Transcrição dos enunciados e das respostas manuscritas presentes no PDF. As questões ou itens sem resolução foram mantidos pendentes. Resultados e possíveis erros do original não foram corrigidos.
+> Transcrição dos enunciados e das respostas manuscritas presentes no PDF. Os registros originais de itens pendentes foram preservados; os complementos elaborados por IA aparecem em seções próprias e não constituem gabarito oficial. Resultados e possíveis erros do original não foram corrigidos.
 
 ## Questão 1
 
@@ -401,6 +401,16 @@ $$
 
 ## Questão 13
 
+### Complemento de resolução — elaborado por IA
+
+**Terceira limitação — largura de banda:** na AM-DSB, as duas bandas laterais transportam versões da mesma mensagem. A largura de banda é
+
+$$
+BW=2f_{m,\max}
+$$
+
+Isso ocupa o dobro da banda da mensagem original. Para dados de baixa velocidade, o uso de uma portadora e de duas bandas laterais pode ser desnecessário quando o enlace permite uma transmissão direta em banda-base.
+
 Um projetista deseja utilizar AM para transmitir informações de baixa velocidade entre dois microcontroladores. Discuta pelo menos três limitações da modulação AM para esse tipo de aplicação, considerando ruído, eficiência de potência, largura de banda e complexidade do receptor. Indique também uma possível técnica de modulação digital que poderia substituir a AM.
 
 ### Resolução manuscrita
@@ -576,6 +586,22 @@ $$
 
 ## Questão 20
 
+### Complemento de resolução — elaborado por IA
+
+**d)** Para a mesma informação, a AM utiliza 20 kHz e a FM utiliza 120 kHz.
+
+$$
+\frac{BW_{FM}}{BW_{AM}}=\frac{120}{20}=6
+$$
+
+Pela definição de eficiência espectral das anotações, $\eta=R_b/BW$, se ambos transmitirem a mesma taxa de informação equivalente, teremos:
+
+$$
+\frac{\eta_{AM}}{\eta_{FM}}=\frac{BW_{FM}}{BW_{AM}}=6
+$$
+
+A AM é mais econômica em largura de banda; a FM sacrifica essa economia para obter maior resistência ao ruído de amplitude. Não é possível obter a eficiência absoluta em bit/s/Hz sem uma taxa de bits informada.
+
 Uma equipe de Engenharia de Computação está desenvolvendo um sistema de comunicação sem fio para transmitir sinais provenientes de sensores instalados em uma máquina industrial. O ambiente possui motores, inversores de frequência e contatores, produzindo elevado nível de interferência eletromagnética. As duas propostas são:
 
 Sistema A – AM
@@ -627,6 +653,16 @@ $$
 ---
 
 ## Questão 21
+
+### Complemento de resolução — elaborado por IA
+
+**g) Comparação:** utilizando a ordem 7 registrada no cálculo manuscrito, a estimativa pela tabela é 140 kHz, enquanto Carson fornece 120 kHz.
+
+$$
+140-120=20\,\mathrm{kHz}
+$$
+
+A diferença decorre dos critérios distintos: o primeiro considera o limiar de amplitude dos coeficientes e o segundo emprega a aproximação de Carson. A ordem significativa depende da leitura da tabela e do arredondamento dos coeficientes; o registro original de 7 pares permanece sujeito à conferência.
 
 Um transmissor FM utilizado em um sistema de telemetria industrial é modulado por um sinal senoidal de frequência
 
