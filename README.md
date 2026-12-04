@@ -13,6 +13,8 @@ O repositório reúne anotações de aula transcritas do tablet, expressões mat
 | [Unidade 3](docs/Unidade%203.md) | Modulação digital, taxa de símbolos, interferência intersimbólica e filtros |
 | [Lista de exercícios — Unidade 1](docs/Lista-Exercicios-Un1.md) | 21 questões |
 | [Lista de exercícios — Unidade 2](docs/Lista-Exercicios-Un2.md) | 19 questões, incluindo trabalho de simulação |
+| [Lista de exercícios — Unidade 3](docs/Lista-Exercicios-Un3.md) | 20 enunciados (numeração original repete a questão 10) |
+| [Códigos](scr/) | Scripts MATLAB e Python vinculados aos exercícios |
 
 ## Organização e leitura
 
@@ -28,12 +30,16 @@ git clone https://github.com/enthonyaraujo/data_transmission_systems.git
 - Preservar os enunciados, a notação e as resoluções manuscritas originais.
 - Distinguir complementos de resolução elaborados posteriormente das transcrições originais.
 - Não tratar observações de conferência ou resultados não confirmados como gabarito oficial do professor.
-- Não introduzir material externo como se fizesse parte das aulas.
+- Consultar somente o livro-base para complementos ligados aos conteúdos efetivamente abordados nas aulas ou nas listas; identificar os complementos bibliográficos separadamente.
 - Em caso de divergência, sinalizar a dúvida antes de alterar o conteúdo original.
+
+## Referência bibliográfica
+
+LATHI, B. P.; DING, Zhi. Sistemas de Comunicações Analógicos e Digitais Modernos. 4ª ed. LTC, 2012 (reimpressão de 2019). Seções utilizadas: capítulos 1, 4, 5 e 6; seções 7.2, 7.3 e 7.6–7.9; seções 10.1–10.3 e 10.6. A obra é referência complementar, não um substituto do conteúdo ministrado. O PDF não é distribuído neste repositório.
 
 ## Pendências
 
-A lista de exercícios da Unidade 3 será adicionada posteriormente. Trechos sinalizados para conferência nas anotações permanecem sujeitos à confirmação do aluno. A atividade prática de simulação depende da execução com um arquivo de áudio.
+A lista da Unidade 3 foi transcrita e suas resoluções teóricas serão desenvolvidas em etapa posterior. As divergências ainda sinalizadas nas listas anteriores permanecem sujeitas à conferência. A questão 19 da Unidade 2 tem código fornecido pelo grupo, mas a validação experimental depende da execução com áudio real.
 
 ## Contexto acadêmico
 

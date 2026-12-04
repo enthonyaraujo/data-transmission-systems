@@ -658,71 +658,13 @@ Sinal recebido ← Decodificador ← Detector ← Canal AWGN
 
 > Pendente — sem resolução manuscrita identificada.
 
-### Complemento de resolução — elaborado por IA
+### Implementação MATLAB fornecida pelo grupo
 
-**Proposta de implementação em MATLAB (não executada):** o enunciado não informa o parâmetro da lei $\mu$; adota-se $\mu=255$ como hipótese de implementação, a confirmar com o professor. O áudio é normalizado e convertido em mono. O quantizador tem $L=2^8=256$ níveis uniformes no domínio comprimido.
+O arquivo [questao19_pcm_awgn.m](../scr/questao19_pcm_awgn.m) contém o código enviado pelo aluno, com os créditos originais preservados. Substitui a proposta anterior de implementação. O programa lê audio.wav, normaliza até 3 segundos, aplica compressão pela lei mu ($\mu=255$), quantiza em 8 bits, mapeia polarmente cada bit e adiciona ruído AWGN para SNR de 0 a 15 dB. Calcula BER medida e teórica, reconstrói áudio em 10 dB e exporta audio_pcm_recuperado_10dB.wav.
 
-$$
-x_c=\operatorname{sgn}(x)\frac{\ln(1+\mu|x|)}{\ln(1+\mu)}
-$$
+**Execução:** coloque audio.wav no diretório de trabalho do MATLAB e execute o script. A BER nula em uma amostra finita não comprova probabilidade de erro nula. Como o enunciado utiliza uma amostra por bit, a SNR discreta do código não deve ser confundida diretamente com $E_b/N_0$.
 
-Mapeamento polar: bit 1 em +1 V e bit 0 em -1 V. Para cada SNR, adiciona-se ruído gaussiano de média zero e variância $P_s/10^{SNR_{dB}/10}$. A BER é a quantidade de bits incorretos dividida pela quantidade transmitida. Na recepção, a decisão segue o limiar zero indicado no enunciado.
+**Validação:** código fornecido, sem resultados experimentais anexados; execução com áudio real ainda não comprovada.
 
-~~~matlab
-clear; clc; close all;
-rng(42);
-
-% arquivo de audio fornecido pelo aluno
-[x, fs] = audioread('audio.wav');
-x = mean(x, 2);
-pico = max(abs(x));
-if pico > 0
-    x = x / pico;
-end
-
-m = 8;
-L = 2^m;
-mu = 255;
-xc = sign(x).*log(1 + mu*abs(x))/log(1 + mu);
-
-% quantizacao no dominio comprimido
-q = min(L-1, max(0, floor((xc+1)*L/2)));
-palavras = dec2bin(q, m) - '0';
-bits = reshape(palavras.', [], 1);
-tx = 2*bits - 1;
-Ps = mean(tx.^2);
-
-snr_db = 0:15;
-ber = zeros(size(snr_db));
-
-for i = 1:numel(snr_db)
-    Pn = Ps / 10^(snr_db(i)/10);
-    rx = tx + sqrt(Pn)*randn(size(tx));
-    bits_rx = double(rx >= 0);
-    ber(i) = mean(bits_rx ~= bits);
-
-    % decodificacao da palavra de 8 bits
-    palavras_rx = reshape(bits_rx, m, []).';
-    q_rx = palavras_rx * (2.^(m-1:-1:0)).';
-    xc_rx = 2*(q_rx+0.5)/L - 1;
-
-    % expansao inversa da lei mu
-    x_rx = sign(xc_rx).*((1+mu).^abs(xc_rx)-1)/mu;
-end
-
-figure;
-semilogy(snr_db(ber>0), ber(ber>0), 'o-');
-grid on;
-xlabel('SNR (dB)');
-ylabel('BER');
-title('PCM polar em canal AWGN');
-disp(table(snr_db.', ber.', ...
-    'VariableNames', {'SNR_dB','BER'}));
-audiowrite('audio_recuperado_15dB.wav', x_rx*pico, fs);
-~~~
-
-A saída da tabela contém também as BER iguais a zero; elas não aparecem na escala logarítmica do gráfico. Isso significa que nenhum erro foi observado naquela simulação finita, não que a probabilidade de erro seja exatamente zero. O áudio salvo corresponde à última SNR (15 dB).
-
-**Validação ainda necessária:** fornecer um arquivo de áudio real, executar em MATLAB e conferir o gráfico, os 16 valores de BER e o áudio recuperado. Não foram produzidos resultados experimentais fictícios.
 
 ---
