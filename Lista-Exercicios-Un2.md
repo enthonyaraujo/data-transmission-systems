@@ -2,7 +2,7 @@
 
 Universidade Federal Rural do Semi-Árido (UFERSA) — STD — Professor Francisco Segundo.
 
-> Transcrição dos enunciados e das respostas manuscritas presentes no PDF. As questões ou itens sem resolução foram mantidos pendentes. Resultados e possíveis erros do original não foram corrigidos.
+> Transcrição dos enunciados e das respostas manuscritas presentes no PDF. Os registros originais de itens pendentes foram preservados; os complementos elaborados por IA aparecem em seções próprias e não constituem gabarito oficial. Resultados e possíveis erros do original não foram corrigidos.
 
 Todas as questões devem estar justificadas!
 
@@ -225,6 +225,16 @@ O aliasing ocorre quando duas frequências se sobrepõem, ou seja, quando $f_N<2
 
 ## Questão 9
 
+### Complemento de resolução — elaborado por IA
+
+**Precauções contra aliasing:** antes do amostrador, utilizar um filtro passa-baixa anti-aliasing que limite o espectro à banda efetiva adotada; escolher uma frequência de amostragem que respeite Nyquist.
+
+$$
+f_s\geq2B_{ef}=\frac{1}{W}
+$$
+
+Na prática, escolher uma taxa superior ao mínimo permite uma faixa de transição para o filtro. Como o pulso retangular não tem banda estritamente limitada, a reconstrução baseada na primeira passagem por zero é aproximada, conforme a hipótese do enunciado.
+
 Seja $x(t)=\Pi\left(\frac{t}{2W}\right)$. Determine o valor mínimo da frequência de amostragem, sabendo que a primeira passagem de X(f) por zero define a largura de banda mínima de x(t), sem que isso se introduza distorção apreciável nesse sinal relativamente à sua forma original. Quais precauções que se devem tomar para que possa evitar o efeito perturbador com caráter de distorção provocado pelo fenômeno aliasing?
 
 ### Resolução manuscrita
@@ -257,6 +267,20 @@ $$
 ---
 
 ## Questão 10
+
+### Complemento de resolução — elaborado por IA
+
+**a)** O filtro desconhecido deve ser passa-baixa (anti-aliasing), seguindo o método de amostragem da Unidade 2. A frequência de corte precisa preservar a maior frequência útil e limitar as componentes que possam gerar aliasing:
+
+$$
+f_b\leq f_c\leq\frac{f_s}{2}=\frac{3f_b}{2}
+$$
+
+$$
+100\,\mathrm{kHz}\leq f_c\leq150\,\mathrm{kHz}
+$$
+
+Um filtro de primeira ordem real não elimina completamente as componentes acima do corte; o intervalo é a condição teórica adotada no exercício.
 
 No diagrama de blocos abaixo, é apresentado um sistema responsável por realizar a digitalização de um sinal x(t), cujo espectro de frequência é dado:
 
@@ -328,6 +352,23 @@ $$
 ---
 
 ## Questão 13
+
+### Complemento de resolução — elaborado por IA
+
+**b) Continuação:** somando o ruído de quantização calculado no manuscrito ao ruído adicional, assumindo contribuições de potência aditivas:
+
+$$
+\begin{aligned}
+P_{N,total}&=1{,}9868\times10^{-8}+0{,}001\\
+&=0{,}001000019868\,\mathrm{W}\\
+SNR_{total}&=\frac{0{,}5}{0{,}001000019868}\\
+&\approx499{,}99\\
+SNR_{total,dB}&=10\log_{10}(499{,}99)\\
+&\approx26{,}99\,\mathrm{dB}
+\end{aligned}
+$$
+
+O ruído adicional domina o ruído de quantização neste caso.
 
 Um sistema PCM utiliza uma taxa de amostragem de 32 kHz e 12 bits por amostra para codificar um sinal de voz com uma largura de banda de 10 kHz. Sabendo que o sinal é uniformemente quantizado, responda às seguintes perguntas:
 
@@ -436,6 +477,22 @@ $m_p$: valor de pico. Selecionado $m=9$.
 ---
 
 ## Questão 17
+
+### Complemento de resolução — elaborado por IA
+
+**c)** Escolher Manchester se a prioridade for o sincronismo e a ausência de componente DC ideal. A transição no meio de cada bit auxilia a recuperação do relógio. Para a taxa mínima calculada, os três códigos são viáveis:
+
+| Código | Banda aproximada para 64 kbps | Eficiência aproximada |
+| --- | ---: | ---: |
+| NRZ | 32 kHz | 2 bit/s/Hz |
+| RZ | 64 kHz | 1 bit/s/Hz |
+| Manchester | 64 kHz | 1 bit/s/Hz |
+
+$$
+C=300\times10^3\log_2(1+63{,}1)\approx1{,}8\,\mathrm{Mbps}
+$$
+
+A taxa de 64 kbps é inferior a essa capacidade. Manchester ocupa apenas 64 dos 300 kHz disponíveis, portanto a perda de eficiência em relação ao NRZ é aceitável. Se a economia de banda fosse o requisito principal, NRZ seria preferível.
 
 Uma empresa deseja transmitir voz digitalizada utilizando PCM em um enlace cabeado que possui largura de banda física limitada a 300 kHz. O sistema PCM deverá operar com:
 
@@ -562,6 +619,73 @@ O enlace satisfaz.
 ---
 
 ## Questão 19
+
+### Complemento de resolução — elaborado por IA
+
+**Proposta de implementação em MATLAB (não executada):** o enunciado não informa o parâmetro da lei $\mu$; adota-se $\mu=255$ como hipótese de implementação, a confirmar com o professor. O áudio é normalizado e convertido em mono. O quantizador tem $L=2^8=256$ níveis uniformes no domínio comprimido.
+
+$$
+x_c=\operatorname{sgn}(x)\frac{\ln(1+\mu|x|)}{\ln(1+\mu)}
+$$
+
+Mapeamento polar: bit 1 em +1 V e bit 0 em -1 V. Para cada SNR, adiciona-se ruído gaussiano de média zero e variância $P_s/10^{SNR_{dB}/10}$. A BER é a quantidade de bits incorretos dividida pela quantidade transmitida. Na recepção, a decisão segue o limiar zero indicado no enunciado.
+
+~~~matlab
+clear; clc; close all;
+rng(42);
+
+% arquivo de audio fornecido pelo aluno
+[x, fs] = audioread('audio.wav');
+x = mean(x, 2);
+pico = max(abs(x));
+if pico > 0
+    x = x / pico;
+end
+
+m = 8;
+L = 2^m;
+mu = 255;
+xc = sign(x).*log(1 + mu*abs(x))/log(1 + mu);
+
+% quantizacao no dominio comprimido
+q = min(L-1, max(0, floor((xc+1)*L/2)));
+palavras = dec2bin(q, m) - '0';
+bits = reshape(palavras.', [], 1);
+tx = 2*bits - 1;
+Ps = mean(tx.^2);
+
+snr_db = 0:15;
+ber = zeros(size(snr_db));
+
+for i = 1:numel(snr_db)
+    Pn = Ps / 10^(snr_db(i)/10);
+    rx = tx + sqrt(Pn)*randn(size(tx));
+    bits_rx = double(rx >= 0);
+    ber(i) = mean(bits_rx ~= bits);
+
+    % decodificacao da palavra de 8 bits
+    palavras_rx = reshape(bits_rx, m, []).';
+    q_rx = palavras_rx * (2.^(m-1:-1:0)).';
+    xc_rx = 2*(q_rx+0.5)/L - 1;
+
+    % expansao inversa da lei mu
+    x_rx = sign(xc_rx).*((1+mu).^abs(xc_rx)-1)/mu;
+end
+
+figure;
+semilogy(snr_db(ber>0), ber(ber>0), 'o-');
+grid on;
+xlabel('SNR (dB)');
+ylabel('BER');
+title('PCM polar em canal AWGN');
+disp(table(snr_db.', ber.', ...
+    'VariableNames', {'SNR_dB','BER'}));
+audiowrite('audio_recuperado_15dB.wav', x_rx*pico, fs);
+~~~
+
+A saída da tabela contém também as BER iguais a zero; elas não aparecem na escala logarítmica do gráfico. Isso significa que nenhum erro foi observado naquela simulação finita, não que a probabilidade de erro seja exatamente zero. O áudio salvo corresponde à última SNR (15 dB).
+
+**Validação ainda necessária:** fornecer um arquivo de áudio real, executar em MATLAB e conferir o gráfico, os 16 valores de BER e o áudio recuperado. Não foram produzidos resultados experimentais fictícios.
 
 [TRABALHO em trio (no máximo)] Utilizando o Matlab ou scilab, queremos transmitir digitalmente um sinal de áudio mediante um sistema em banda base, utilizando modulação PCM e codificação de linha. Os primeiros blocos representam um conversor analógico-digital. O bloco quantizador mapeia as amostras em tempo discreto do sinal de voz para um alfabeto infinito (níveis de quantização). O codificador associa a cada símbolo discreto do quantizador uma palavra binária. Cabe ao bloco mapeador associar a cada bit um valor de tensão transformando-o no sinal em banda básica. Este valor depende da codificação de linha que será utilizada. Neste experimento, será usado codificação polar em que o bit 1 será mapeado no valor de +1 V e o bit 0 no valor de -1 V. Considere na saída uma amostra por bit. O bloco que representa o Canal AWGN (Additive White Gaussian Noise) introduz degradação pelo ruído branco, sendo que a degradação varia de acordo com a relação sinal-ruído. O bloco Detector deve, a partir do sinal recebido, estimar quais foram os bits transmitidos. Para este experimento, o critério de decisão é o seguinte: se o símbolo recebido for maior ou igual a zero, decide-se pelo bit 1, caso contrário, decide-se pelo bit 0. Finalmente, o Decodificador mapeia cada palavra binária de volta ao valor correspondente utilizado pelo quantizador. Tenha em consideração as seguintes informações:
 
