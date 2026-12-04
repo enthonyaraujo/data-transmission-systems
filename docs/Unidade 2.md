@@ -236,7 +236,7 @@ Sinal codificado → Canal de transmissão (AWGN) → Recepção
                     Interferência/erro
 ```
 
-- SNR: sistemas analógicos.
+- SNR: relação sinal-ruído usada em sistemas analógicos e digitais; em sistemas digitais, $E_b/N_0$ é frequentemente usado para avaliar a BER.
 - $E_b$: energia de bit.
 - $N_0$: densidade espectral do ruído.
 

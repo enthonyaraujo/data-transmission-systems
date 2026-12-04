@@ -46,7 +46,7 @@ $f$ muda. O desenho mostra trechos de frequência maior e menor.
 
 ### Constelações
 
-**BPSK:** no desenho, bit 1 no eixo horizontal negativo e bit 0 no positivo.
+**BPSK:** no desenho original, bit 1 no eixo horizontal negativo e bit 0 no positivo. Trata-se da convenção de rotulagem inversa à usada no exemplo PSK anterior e nos exemplos de ISI. Ambas são possíveis; transmissor e receptor devem usar a mesma convenção.
 
 ```text
           │
@@ -408,7 +408,19 @@ $$
 P_e=1-\left[1-2\left(1-\frac1{\sqrt M}\right)u\right]^2
 $$
 
-A última expressão é para QAM quadrada. Aumentar em 1 bit/símbolo pode produzir ordem não quadrada; a fórmula não deve ser aplicada automaticamente a uma constelação retangular ou cruzada (questão 2).
+A última expressão é para QAM quadrada. Aumentar em 1 bit/símbolo pode produzir ordem não quadrada. Na questão 2, se for adotada uma constelação retangular com $M_I$ níveis em I e $M_Q$ em Q, ambos igualmente espaçados e com a mesma distância mínima, uma extensão do raciocínio de decisão independente dos dois eixos da seção 10.6.6 é:
+
+$
+M=M_IM_Q,\quad
+u=Q\left(\sqrt{\frac{6\gamma_s}{M_I^2+M_Q^2-2}}\right)
+$
+
+$
+P_e=1-\left[1-2\left(1-\frac1{M_I}\right)u\right]
+\left[1-2\left(1-\frac1{M_Q}\right)u\right]
+$
+
+Para $M_I=M_Q=\sqrt M$, recupera-se a expressão quadrada. Esta extensão algébrica serve apenas para a questão 2, caso se adote QAM retangular. O enunciado não especifica a geometria para ordem não quadrada; registrar a hipótese usada, pois uma constelação cruzada tem desempenho diferente.
 
 Para obter a energia mínima a partir da BER, isolar $\gamma_b$ com $\operatorname{erfc}^{-1}$. Exemplo para QPSK:
 

@@ -60,9 +60,9 @@ $$
 C=B\log_2(1+SNR)
 $$
 
-- $C$: canal.
+- $C$: capacidade do canal (bit/s).
 - $B$: largura de banda.
-- $SNR$: relação sinal/ruído.
+- $SNR$: relação sinal/ruído em escala linear, não em dB.
 
 ### Eficiência espectral
 
@@ -567,6 +567,24 @@ O desenho original mostra também uma linha de quarta ordem. Ela não é incluí
 ## Complementos para a lista de exercícios
 
 > Complemento bibliográfico, não transcrição de aula. Referência: Lathi e Ding, 4ª ed., seções 4.2–4.3 e 5.1–5.4. Os tópicos abaixo foram selecionados pelas questões 8, 10, 15 e 18–21 da Lista 1.
+
+### Fundamentos cobrados na Lista 1 (questões 1–7)
+
+> Resumo de revisão das questões e justificativas da própria lista, não conteúdo novo atribuído ao livro.
+
+- Simplex: fluxo em um único sentido; half-duplex: dois sentidos alternadamente; full-duplex: dois sentidos simultaneamente.
+- Meio guiado: cabo elétrico, coaxial ou fibra óptica; não guiado: propagação pelo espaço livre.
+- A faixa telefônica de voz usada na lista é de 300 Hz a 3.400 Hz; a faixa audível humana de referência é aproximadamente 20 Hz a 20 kHz.
+- HF: 3–30 MHz; VHF: 30–300 MHz; UHF: 300 MHz–3 GHz; SHF: 3–30 GHz. Ondas de HF podem propagar-se por refração ionosférica.
+- Antena isotrópica: referência ideal que irradia igualmente em todas as direções; omnidirecional: aproximadamente uniforme no azimute; diretiva (por exemplo, Yagi): concentra a radiação em certas direções.
+- Comprimento de uma antena de quarto de onda ideal: $\lambda/4$. Ganho não é o mesmo que direção; o diagrama de radiação representa a distribuição espacial.
+- Fibra óptica: transmite por luz e não sofre diretamente interferência eletromagnética como um condutor elétrico. Perdas de fibra, conectores e emendas somam-se em dB.
+
+$
+L_{\mathrm{total}}=\sum_i a_i d_i+\sum_j L_{C,j}+\sum_k L_{E,k}
+$
+
+onde $a_i$ é a atenuação em dB/km, $d_i$ a distância em km, e $L_C$ e $L_E$ as perdas de conectores e emendas.
 
 ### Índice de modulação pela envoltória
 
