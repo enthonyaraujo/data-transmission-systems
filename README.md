@@ -8,11 +8,11 @@ O repositório reúne anotações de aula transcritas do tablet, expressões mat
 
 | Material | Assuntos |
 | --- | --- |
-| [Unidade 1](Unidade%201.md) | Sistemas de transmissão, potência, relação sinal-ruído, modulação AM e FM |
-| [Unidade 2](Unidade%202.md) | PCM, amostragem, quantização, codificação de linha e BER |
-| [Unidade 3](Unidade%203.md) | Modulação digital, taxa de símbolos, interferência intersimbólica e filtros |
-| [Lista de exercícios — Unidade 1](Lista-Exercicios-Un1.md) | 21 questões |
-| [Lista de exercícios — Unidade 2](Lista-Exercicios-Un2.md) | 19 questões, incluindo trabalho de simulação |
+| [Unidade 1](docs/Unidade%201.md) | Sistemas de transmissão, potência, relação sinal-ruído, modulação AM e FM |
+| [Unidade 2](docs/Unidade%202.md) | PCM, amostragem, quantização, codificação de linha e BER |
+| [Unidade 3](docs/Unidade%203.md) | Modulação digital, taxa de símbolos, interferência intersimbólica e filtros |
+| [Lista de exercícios — Unidade 1](docs/Lista-Exercicios-Un1.md) | 21 questões |
+| [Lista de exercícios — Unidade 2](docs/Lista-Exercicios-Un2.md) | 19 questões, incluindo trabalho de simulação |
 
 ## Organização e leitura
 
