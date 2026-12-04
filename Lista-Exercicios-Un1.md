@@ -117,6 +117,24 @@ $$
 
 > [Conferir o segundo fator do custo da fibra Y, página 11.]
 
+### Conferência de cálculo — proposta de revisão
+
+As fibras I e II podem ser diferentes. Considerando a perda fixa de 4 dB nos dois conectores e na emenda, as nove combinações possíveis são:
+
+| Fibra I (10 km) | Fibra II (20 km) | Perda total (dB) | Custo (UM) | Atende ao limite? |
+| --- | --- | ---: | ---: | --- |
+| X | X | 7 | 30 | Sim |
+| X | Y | 9 | 26 | Sim |
+| X | Z | 15 | 12 | Sim |
+| Y | X | 8 | 28 | Sim |
+| Y | Y | 10 | 24 | Sim |
+| Y | Z | 16 | 10 | Não |
+| Z | X | 11 | 21 | Sim |
+| Z | Y | 13 | 17 | Sim |
+| Z | Z | 19 | 3 | Não |
+
+O menor custo admissível é 12 UM (alternativa c), empregando X e Z. Esta conclusão diverge da alternativa e marcada no manuscrito; a marcação original foi preservada para conferência.
+
 ---
 
 ## Questão 3
@@ -274,6 +292,10 @@ E_{\min}&=E_0-E_m=200-160=40\,\mathrm{V}\\
 $$
 
 Desenho: envoltória com máximos em 360 V e mínimos em 40 V.
+
+### Conferência de unidades — proposta de revisão
+
+Sob a hipótese de impedância de 1 Ω adotada no manuscrito, as potências calculadas são 20 kW para a portadora e 3,2 kW para cada banda lateral, não kHz. O enunciado não explicita a impedância; para outra impedância, os valores de potência devem ser recalculados. O índice de modulação permanece 0,8.
 
 ---
 
@@ -442,6 +464,10 @@ f_{\min}&=f_c-\Delta f=100\times10^6-50\times10^3=99{,}05\,\mathrm{MHz}
 $$
 
 [Conferir o resultado mínimo, mantido como escrito.]
+
+### Conferência de cálculo — proposta de revisão
+
+50 kHz correspondem a 0,05 MHz. Portanto, 100 − 0,05 = 99,95 MHz, e a frequência máxima é 100,05 MHz. O resultado de 99,05 MHz registrado no manuscrito foi preservado acima para confirmação.
 
 ---
 
@@ -743,7 +769,7 @@ $$
 140-120=20\,\mathrm{kHz}
 $$
 
-A diferença decorre dos critérios distintos: o primeiro considera o limiar de amplitude dos coeficientes e o segundo emprega a aproximação de Carson. A ordem significativa depende da leitura da tabela e do arredondamento dos coeficientes; o registro original de 7 pares permanece sujeito à conferência.
+A diferença decorre dos critérios distintos: o primeiro considera o limiar de amplitude dos coeficientes e o segundo emprega a aproximação de Carson. A linha de índice 5 da tabela fornecida na própria lista mostra J6 = 0,13, J7 = 0,05 e J8 = 0,02. Com o critério inclusivo e os valores arredondados da tabela, a última ordem significativa é 7, confirmando os 7 pares anotados.
 
 ---
 
