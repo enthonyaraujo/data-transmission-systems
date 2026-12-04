@@ -4,6 +4,10 @@ Universidade Federal Rural do Semi-Árido (UFERSA) — STD — Professor Francis
 
 > Transcrição dos enunciados e das respostas manuscritas presentes no PDF. Os registros originais de itens pendentes foram preservados; os complementos elaborados por IA aparecem em seções próprias e não constituem gabarito oficial. Resultados e possíveis erros do original não foram corrigidos.
 
+## Código de apoio
+
+O [script Python de espectros](../scr/unidade1_espectros.py) ilustra a envoltória da questão 8, os espectros AM das questões 9 e 11 e os coeficientes de Bessel e espectro FM da questão 21. Foi criado como apoio à revisão, não como atividade computacional exigida pelo professor.
+
 ## Questão 1
 
 Assinale “V” para Verdadeiro e “F” para Falso. Justifique as respostas falsas.

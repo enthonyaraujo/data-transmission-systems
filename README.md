@@ -24,6 +24,23 @@ Todos os materiais são escritos em Markdown, com fórmulas em LaTeX delimitadas
 git clone https://github.com/enthonyaraujo/data_transmission_systems.git
 ```
 
+## Códigos dos exercícios
+
+| Unidade / questão | Arquivo | Finalidade |
+| --- | --- | --- |
+| 1 — 8, 9, 11 e 21 | [unidade1_espectros.py](scr/unidade1_espectros.py) | Apoio à visualização AM/FM; criado para estudo |
+| 2 — 19 | [questao19_pcm_awgn.m](scr/questao19_pcm_awgn.m) | Código original fornecido pelo grupo: PCM, lei mu e AWGN |
+| 3 — 9 | [unidade3_questao09_modulacoes.m](scr/unidade3_questao09_modulacoes.m) | Formas de onda ASK, FSK, BPSK e 16-QAM |
+
+Para executar o Python (em um ambiente virtual, se desejar):
+
+~~~bash
+python -m pip install numpy scipy matplotlib
+python scr/unidade1_espectros.py
+~~~
+
+Para MATLAB, abra a pasta scr, coloque audio.wav nessa pasta e execute questao19_pcm_awgn. Para as formas de onda, execute unidade3_questao09_modulacoes. Os arquivos MATLAB não requerem Communications Toolbox. O arquivo de áudio não está incluído.
+
 ## Critérios de consulta
 
 - Priorizar as anotações e os métodos registrados em aula.
