@@ -127,7 +127,7 @@ Figura — grade quadrada de 8 por 8. Os níveis dos eixos I e Q são −7, −5
 
 Gere as formas de onda no MATLAB ou qualquer outro software matemático para ASK, FSK, PSK e QAM.
 
-**Apoio:** [script MATLAB da questão 9](../scr/unidade3_questao09_modulacoes.m), produzido para este enunciado. Parâmetros e dados de exemplo são escolhidos no script; não foram fornecidos pelo professor.
+**Apoio:** [script MATLAB da questão 9](../src/unidade3_questao09_modulacoes.m), produzido para este enunciado. Parâmetros e dados de exemplo são escolhidos no script; não foram fornecidos pelo professor.
 
 ## Questão 10 — rede de câmeras industriais
 

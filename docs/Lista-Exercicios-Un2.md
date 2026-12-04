@@ -660,7 +660,7 @@ Sinal recebido ← Decodificador ← Detector ← Canal AWGN
 
 ### Implementação MATLAB fornecida pelo grupo
 
-O arquivo [questao19_pcm_awgn.m](../scr/questao19_pcm_awgn.m) contém o código enviado pelo aluno, com os créditos originais preservados. Substitui a proposta anterior de implementação. O programa lê audio.wav, normaliza até 3 segundos, aplica compressão pela lei mu ($\mu=255$), quantiza em 8 bits, mapeia polarmente cada bit e adiciona ruído AWGN para SNR de 0 a 15 dB. Calcula BER medida e teórica, reconstrói áudio em 10 dB e exporta audio_pcm_recuperado_10dB.wav.
+O arquivo [questao19_pcm_awgn.m](../src/questao19_pcm_awgn.m) contém o código enviado pelo aluno, com os créditos originais preservados. Substitui a proposta anterior de implementação. O programa lê audio.wav, normaliza até 3 segundos, aplica compressão pela lei mu ($\mu=255$), quantiza em 8 bits, mapeia polarmente cada bit e adiciona ruído AWGN para SNR de 0 a 15 dB. Calcula BER medida e teórica, reconstrói áudio em 10 dB e exporta audio_pcm_recuperado_10dB.wav.
 
 **Execução:** coloque audio.wav no diretório de trabalho do MATLAB e execute o script. A BER nula em uma amostra finita não comprova probabilidade de erro nula. Como o enunciado utiliza uma amostra por bit, a SNR discreta do código não deve ser confundida diretamente com $E_b/N_0$.
 

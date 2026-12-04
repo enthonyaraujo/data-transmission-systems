@@ -14,7 +14,7 @@ O repositório reúne anotações de aula transcritas do tablet, expressões mat
 | [Lista de exercícios — Unidade 1](docs/Lista-Exercicios-Un1.md) | 21 questões |
 | [Lista de exercícios — Unidade 2](docs/Lista-Exercicios-Un2.md) | 19 questões, incluindo trabalho de simulação |
 | [Lista de exercícios — Unidade 3](docs/Lista-Exercicios-Un3.md) | 20 enunciados (numeração original repete a questão 10) |
-| [Códigos](scr/) | Scripts MATLAB e Python vinculados aos exercícios |
+| [Códigos](src/) | Scripts MATLAB e Python vinculados aos exercícios |
 
 ## Organização e leitura
 
@@ -28,18 +28,18 @@ git clone https://github.com/enthonyaraujo/data_transmission_systems.git
 
 | Unidade / questão | Arquivo | Finalidade |
 | --- | --- | --- |
-| 1 — 8, 9, 11 e 21 | [unidade1_espectros.py](scr/unidade1_espectros.py) | Apoio à visualização AM/FM; criado para estudo |
-| 2 — 19 | [questao19_pcm_awgn.m](scr/questao19_pcm_awgn.m) | Código original fornecido pelo grupo: PCM, lei mu e AWGN |
-| 3 — 9 | [unidade3_questao09_modulacoes.m](scr/unidade3_questao09_modulacoes.m) | Formas de onda ASK, FSK, BPSK e 16-QAM |
+| 1 — 8, 9, 11 e 21 | [unidade1_espectros.py](src/unidade1_espectros.py) | Apoio à visualização AM/FM; criado para estudo |
+| 2 — 19 | [questao19_pcm_awgn.m](src/questao19_pcm_awgn.m) | Código original fornecido pelo grupo: PCM, lei mu e AWGN |
+| 3 — 9 | [unidade3_questao09_modulacoes.m](src/unidade3_questao09_modulacoes.m) | Formas de onda ASK, FSK, BPSK e 16-QAM |
 
 Para executar o Python (em um ambiente virtual, se desejar):
 
 ~~~bash
 python -m pip install numpy scipy matplotlib
-python scr/unidade1_espectros.py
+python src/unidade1_espectros.py
 ~~~
 
-Para MATLAB, abra a pasta scr, coloque audio.wav nessa pasta e execute questao19_pcm_awgn. Para as formas de onda, execute unidade3_questao09_modulacoes. Os arquivos MATLAB não requerem Communications Toolbox. O arquivo de áudio não está incluído.
+Para MATLAB, abra a pasta src, coloque audio.wav nessa pasta e execute questao19_pcm_awgn. Para as formas de onda, execute unidade3_questao09_modulacoes. Os arquivos MATLAB não requerem Communications Toolbox. O arquivo de áudio não está incluído.
 
 ## Critérios de consulta
 

@@ -6,7 +6,7 @@ Universidade Federal Rural do Semi-Árido (UFERSA) — STD — Professor Francis
 
 ## Código de apoio
 
-O [script Python de espectros](../scr/unidade1_espectros.py) ilustra a envoltória da questão 8, os espectros AM das questões 9 e 11 e os coeficientes de Bessel e espectro FM da questão 21. Foi criado como apoio à revisão, não como atividade computacional exigida pelo professor.
+O [script Python de espectros](../src/unidade1_espectros.py) ilustra a envoltória da questão 8, os espectros AM das questões 9 e 11 e os coeficientes de Bessel e espectro FM da questão 21. Foi criado como apoio à revisão, não como atividade computacional exigida pelo professor.
 
 ## Questão 1
 

@@ -324,7 +324,7 @@ $$
 x=\operatorname{sgn}(y)\frac{(1+\mu)^{|y|}-1}{\mu}
 $$
 
-No trabalho da questão 19 foi usado $\mu=255$, 8 bits e 256 níveis. Depois da compressão, quantiza-se uniformemente; no receptor, decodifica-se e aplica-se a expansão. Ver [código MATLAB](../scr/questao19_pcm_awgn.m).
+No trabalho da questão 19 foi usado $\mu=255$, 8 bits e 256 níveis. Depois da compressão, quantiza-se uniformemente; no receptor, decodifica-se e aplica-se a expansão. Ver [código MATLAB](../src/questao19_pcm_awgn.m).
 
 ### Multiplexação e largura de banda
 
