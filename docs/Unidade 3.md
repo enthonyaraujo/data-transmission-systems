@@ -57,7 +57,7 @@ $f$ muda. O desenho mostra trechos de frequência maior e menor.
 **8-PSK:** ordem de modulação.
 
 $$
-M=2^m,\qquad m=\log_2(M),\qquad m=3
+M=2^n,\qquad n=\log_2(M),\qquad n=3
 $$
 
 | Posição angular | Rótulo binário |
@@ -79,7 +79,7 @@ Mapeamento binário natural, completado em ordem crescente conforme os seis prim
 
 **AWGN:** aditivo, branco, gaussiano, ruído.
 
-No quadro: ASK + PSK = QAM. 16-QAM, $m=4$ bits. O desenho apresenta agrupamentos em uma grade de quatro por quatro, com espalhamento ao redor dos pontos.
+No quadro: ASK + PSK = QAM. 16-QAM, $n=4$ bits. O desenho apresenta agrupamentos em uma grade de quatro por quatro, com espalhamento ao redor dos pontos.
 
 ### Taxa de bit e taxa de símbolo
 
@@ -92,23 +92,23 @@ R_S=\text{Taxa de símbolo}=\frac1{T_S}
 $$
 
 $$
-R_B=mR_S
+R_B=nR_S
 $$
 
 $$
-R_S=\frac{R_B}{m}=\frac{\text{Símbolo}}{\text{Segundo}}=\text{baud}
+R_S=\frac{R_B}{n}=\frac{\text{Símbolo}}{\text{Segundo}}=\text{baud}
 $$
 
 - $R_S$: baud rate.
 - $R_B$: bit/segundo.
-- $m$: número de bits/símbolo.
+- $n$: número de bits/símbolo.
 
 ### Exemplo — 64-QAM
 
 Em uma modulação 64-QAM, o período do símbolo transmitido é de 1 ms. Qual a taxa de comunicação dessa transmissão binária dessa comunicação?
 
 $$
-R_B=\frac{m}{T_S}=\frac6{0{,}001}=6000\,\mathrm{bps}
+R_B=\frac{n}{T_S}=\frac6{0{,}001}=6000\,\mathrm{bps}
 $$
 
 ### Exemplo — 4-PSK
@@ -182,7 +182,7 @@ $$
 y(t)=\sum_{k=0}^{n}a_kg(t-kT_S)+n_0(t)
 $$
 
-O receptor toma a decisão no instante $t=mT_S$.
+O receptor toma a decisão no instante $t=mT_S$. Nesta seção, $m$ é o índice de decisão e $n$ é o último índice da soma; esses índices não representam a quantidade de bits por símbolo.
 
 $$
 y(mT_S)=\sum_{k=0}^{n}a_kg[(m-k)T_S]+n_0(mT_S)
@@ -257,9 +257,9 @@ Considere 8-PSK em modulação banda passante com taxa de bits de 10 Mbps. Consi
 
 $$
 \begin{aligned}
-m&=\log_2(8)=3\\
-R_b&=mR_S\\
-R_S&=\frac{R_b}m=\frac{10\times10^6}3=3{,}33\,\mathrm{Mbaud}
+n&=\log_2(8)=3\\
+R_b&=nR_S\\
+R_S&=\frac{R_b}n=\frac{10\times10^6}3=3{,}33\,\mathrm{Mbaud}
 \end{aligned}
 $$
 
@@ -342,7 +342,7 @@ Em M-PSK, com raio $A$, $\theta_k=\theta_0+2\pi k/M$. A decisão escolhe o ponto
 Para M-PAM (banda-base) usam-se $M$ amplitudes reais; para M-QAM quadrada, $\sqrt M$ níveis em cada eixo. As energias e taxas estão relacionadas por:
 
 $$
-m=\log_2 M,\quad R_b=mR_S,\quad E_s=mE_b
+n=\log_2 M,\quad R_b=nR_S,\quad E_s=nE_b
 $$
 
 $$
@@ -364,7 +364,7 @@ A largura real depende do formato dos pulsos e da definição de banda.
 Use as fórmulas fornecidas no enunciado quando houver. Para os exercícios que não fornecem expressão, as relações abaixo são para símbolos equiprováveis, detecção coerente ideal, sem ISI, e Gray nas aproximações de BER M-árias.
 
 $$
-\gamma_b=\frac{E_b}{N_0},\qquad \gamma_s=\frac{E_s}{N_0}=m\gamma_b
+\gamma_b=\frac{E_b}{N_0},\qquad \gamma_s=\frac{E_s}{N_0}=n\gamma_b
 $$
 
 $$
@@ -380,22 +380,22 @@ $$
 M-PAM ou M-ASK coerente com níveis simétricos igualmente espaçados (aproximação Gray):
 
 $$
-P_b\approx\frac{M-1}{Mm}\operatorname{erfc}
-\left(\sqrt{\frac{3m}{M^2-1}\gamma_b}\right)
+P_b\approx\frac{M-1}{Mn}\operatorname{erfc}
+\left(\sqrt{\frac{3n}{M^2-1}\gamma_b}\right)
 $$
 
 M-PSK para $M\geq4$, aproximação de vizinhos mais próximos:
 
 $$
-P_b\approx\frac1m\operatorname{erfc}
-\left(\sqrt{m\gamma_b}\sin\frac{\pi}{M}\right)
+P_b\approx\frac1n\operatorname{erfc}
+\left(\sqrt{n\gamma_b}\sin\frac{\pi}{M}\right)
 $$
 
 M-QAM quadrada (por exemplo, 16, 64, 256), com Gray:
 
 $$
-P_b\approx\frac{2}{m}\left(1-\frac1{\sqrt M}\right)
-\operatorname{erfc}\left(\sqrt{\frac{3m\gamma_b}{2(M-1)}}\right)
+P_b\approx\frac{2}{n}\left(1-\frac1{\sqrt M}\right)
+\operatorname{erfc}\left(\sqrt{\frac{3n\gamma_b}{2(M-1)}}\right)
 $$
 
 Para a probabilidade de erro de **símbolo**, não confundir com BER:

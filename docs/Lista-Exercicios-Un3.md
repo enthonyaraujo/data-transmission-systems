@@ -4,6 +4,8 @@ Universidade Federal Rural do Semi-Árido (UFERSA) — STD — Professor Francis
 
 > Transcrição do PDF ExercicioDeAcompanhamento6_2026_2-1.pdf. A numeração original foi mantida: o número 10 aparece duas vezes; as duas questões são diferentes. Os diagramas foram substituídos por descrições e tabelas em Markdown. As resoluções teóricas serão desenvolvidas posteriormente; o código da questão 9 está disponível como apoio.
 
+**Notação adotada nas resoluções:** $n=\log_2 M$ é a quantidade de bits por símbolo, de modo que $R_b=nR_s$ e $E_s=nE_b$. As expressões fornecidas nos enunciados são mantidas.
+
 ## Questão 1
 
 De acordo com o diagrama de constelação abaixo, responda:
