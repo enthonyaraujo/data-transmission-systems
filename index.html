@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Materiais de estudo de Sistemas de Transmissão de Dados — Engenharia de Computação, UFERSA.">
+  <title>Sistemas de Transmissão de Dados</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+  <link rel="stylesheet" href="./site/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js"></script>
+  <script defer src="./site/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Ir para conteúdo</a>
+  <header>
+    <a class="brand" href="#inicio">STD <span>/ Materiais de estudo</span></a>
+    <div class="header-actions">
+      <button id="search-toggle" type="button" aria-label="Buscar nos materiais">Buscar <kbd>Ctrl K</kbd></button>
+      <button id="theme" type="button" aria-label="Alternar tema">Tema</button>
+      <a href="https://github.com/enthonyaraujo/data_transmission_systems">GitHub</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="navigation" aria-label="Unidades e materiais">
+      <p class="eyebrow">MATERIAL DE ESTUDO</p>
+      <a href="#inicio">Visão geral</a>
+      <p class="eyebrow">UNIDADES</p>
+      <a href="#unidade1">01 · Transmissão, potência e modulação analógica</a>
+      <a href="#unidade2">02 · PCM, codificação e BER</a>
+      <a href="#unidade3">03 · Modulação digital e filtros</a>
+      <p class="eyebrow">LISTAS DE EXERCÍCIOS</p>
+      <a href="#lista1">Lista — Unidade 1</a>
+      <a href="#lista2">Lista — Unidade 2</a>
+      <a href="#lista3">Lista — Unidade 3</a>
+      <p class="eyebrow">MATERIAL COMPLEMENTAR</p>
+      <a href="#codigos">Códigos de apoio</a>
+    </nav>
+    <main id="content" tabindex="-1">
+      <div class="source-bar" id="source-bar" hidden><a id="source-link" href="#" target="_blank" rel="noopener noreferrer">Markdown original</a></div>
+      <details id="mobile-toc" hidden><summary>Índice desta página</summary><div id="mobile-toc-links"></div></details>
+      <article id="article" aria-busy="true"><h1>Sistemas de Transmissão de Dados</h1><p>Carregando materiais…</p></article>
+      <noscript>Ative JavaScript ou consulte os arquivos Markdown no GitHub.</noscript>
+    </main>
+    <aside id="desktop-toc" aria-label="Índice da página"><p class="eyebrow">NESTA PÁGINA</p><div id="toc"></div></aside>
+  </div>
+  <footer>Material acadêmico · UFERSA · Engenharia de Computação</footer>
+  <dialog id="search-dialog" aria-label="Busca de materiais">
+    <div class="search-head"><input id="search-input" type="search" placeholder="Buscar conceitos ou documentos…" aria-label="Termo de busca" autocomplete="off"><button id="search-close" type="button" aria-label="Fechar busca">Fechar</button></div>
+    <div id="search-results" role="region" aria-live="polite"><p>Digite um termo para começar.</p></div>
+  </dialog>
+</body>
+</html>
