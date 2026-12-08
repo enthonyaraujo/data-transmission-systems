@@ -2,54 +2,35 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Materiais de estudo de Sistemas de Transmissão de Dados — Engenharia de Computação, UFERSA.">
-  <title>Sistemas de Transmissão de Dados</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-  <link rel="stylesheet" href="./site/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js"></script>
-  <script defer src="./site/app.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Sistemas de Transmissão de Dados — Study Portal</title>
+  <link rel="canonical" href="https://enthonyaraujo.github.io/study-portal/std/">
+  <style>body{font:1rem/1.6 system-ui,sans-serif;max-width:36rem;margin:12vh auto;padding:1.5rem;color:#182433;background:#fff}a{color:#125ab2}@media(prefers-color-scheme:dark){body{color:#f1f5f9;background:#111827}a{color:#8fc5ff}}</style>
 </head>
 <body>
-  <a class="skip" href="#content">Ir para conteúdo</a>
-  <header>
-    <a class="brand" href="#inicio">STD <span>/ Materiais de estudo</span></a>
-    <div class="header-actions">
-      <button id="search-toggle" type="button" aria-label="Buscar nos materiais">Buscar <kbd>Ctrl K</kbd></button>
-      <button id="theme" type="button" aria-label="Alternar tema">Tema</button>
-      <a href="https://github.com/enthonyaraujo/data_transmission_systems">GitHub</a>
-    </div>
-  </header>
-  <div class="layout">
-    <nav id="navigation" aria-label="Unidades e materiais">
-      <p class="eyebrow">MATERIAL DE ESTUDO</p>
-      <a href="#inicio">Visão geral</a>
-      <p class="eyebrow">UNIDADES</p>
-      <a href="#unidade1">01 · Transmissão, potência e modulação analógica</a>
-      <a href="#unidade2">02 · PCM, codificação e BER</a>
-      <a href="#unidade3">03 · Modulação digital e filtros</a>
-      <p class="eyebrow">LISTAS DE EXERCÍCIOS</p>
-      <a href="#lista1">Lista — Unidade 1</a>
-      <a href="#lista2">Lista — Unidade 2</a>
-      <a href="#lista3">Lista — Unidade 3</a>
-      <p class="eyebrow">MATERIAL COMPLEMENTAR</p>
-      <a href="#codigos">Códigos de apoio</a>
-    </nav>
-    <main id="content" tabindex="-1">
-      <div class="source-bar" id="source-bar" hidden><a id="source-link" href="#" target="_blank" rel="noopener noreferrer">Markdown original</a></div>
-      <details id="mobile-toc" hidden><summary>Índice desta página</summary><div id="mobile-toc-links"></div></details>
-      <article id="article" aria-busy="true"><h1>Sistemas de Transmissão de Dados</h1><p>Carregando materiais…</p></article>
-      <noscript>Ative JavaScript ou consulte os arquivos Markdown no GitHub.</noscript>
-    </main>
-    <aside id="desktop-toc" aria-label="Índice da página"><p class="eyebrow">NESTA PÁGINA</p><div id="toc"></div></aside>
-  </div>
-  <footer>Material acadêmico · UFERSA · Engenharia de Computação</footer>
-  <dialog id="search-dialog" aria-label="Busca de materiais">
-    <div class="search-head"><input id="search-input" type="search" placeholder="Buscar conceitos ou documentos…" aria-label="Termo de busca" autocomplete="off"><button id="search-close" type="button" aria-label="Fechar busca">Fechar</button></div>
-    <div id="search-results" role="region" aria-live="polite"><p>Digite um termo para começar.</p></div>
-  </dialog>
+  <h1>Sistemas de Transmissão de Dados</h1>
+  <p>O material agora está disponível no Study Portal.</p>
+  <p><a href="https://enthonyaraujo.github.io/study-portal/std/">Acessar a disciplina no Study Portal</a></p>
+  <script>
+(() => {
+  const base = "https://enthonyaraujo.github.io/study-portal/";
+  const fallback = "std/";
+  const routes = {"inicio":"std/","unidade1":"std/unidade1/","unidade2":"std/unidade2/","unidade3":"std/unidade3/","lista1":"std/lista1/","lista2":"std/lista2/","lista3":"std/lista3/","codigos":"std/codigos/"};
+  const paths = {"README.md":"std/","docs/Unidade 1.md":"std/unidade1/","docs/Unidade 2.md":"std/unidade2/","docs/Unidade 3.md":"std/unidade3/","docs/Lista-Exercicios-Un1.md":"std/lista1/","docs/Lista-Exercicios-Un2.md":"std/lista2/","docs/Lista-Exercicios-Un3.md":"std/lista3/","src/README.md":"std/codigos/"};
+  let route = fallback, anchor = "";
+  try {
+    const [key, part, third] = location.hash.slice(1).split("/");
+    if (key === "doc" && part && Object.hasOwn(paths, decodeURIComponent(part))) {
+      route = paths[decodeURIComponent(part)];
+      anchor = third ? decodeURIComponent(third) : "";
+    } else if (Object.hasOwn(routes, key)) {
+      route = routes[key];
+      anchor = part ? decodeURIComponent(part) : "";
+    }
+  } catch { route = fallback; anchor = ""; }
+  location.replace(base + route + (anchor ? "#" + encodeURIComponent(anchor) : ""));
+})();
+  </script>
 </body>
 </html>
