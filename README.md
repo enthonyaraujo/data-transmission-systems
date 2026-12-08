@@ -26,7 +26,7 @@ Todos os materiais são escritos em Markdown, com fórmulas em LaTeX delimitadas
 git clone https://github.com/enthonyaraujo/data_transmission_systems.git
 ```
 
-O portal centralizado utiliza os mesmos arquivos Markdown, com fórmulas LaTeX, tabelas, diagramas, busca e índice de tópicos. O [Study Portal](https://github.com/enthonyaraujo/study-portal) sincroniza este repositório periodicamente; o endereço anterior permanece como redirecionamento.
+O portal centralizado utiliza os mesmos arquivos Markdown, com fórmulas LaTeX, tabelas, diagramas, busca e índice de tópicos. O [Study Portal](https://github.com/enthonyaraujo/study-portal) sincroniza este repositório periodicamente. A publicação é mantida exclusivamente no Study Portal.
 
 ## Critérios de consulta
 
