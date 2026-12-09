@@ -4,7 +4,7 @@ Material acadêmico da disciplina de Sistemas de Transmissão de Dados da Univer
 
 O repositório reúne anotações de aula transcritas do tablet, expressões matemáticas, exemplos e listas de exercícios. Seu objetivo é facilitar a revisão da disciplina e servir como fonte de consulta para ferramentas de inteligência artificial.
 
-[Acessar portal de estudos](https://enthonyaraujo.github.io/study-portal/std/)
+[Acessar portal de estudos](https://enthonyaraujo.github.io/eng-comp/std/)
 
 ## Conteúdo
 
@@ -26,7 +26,7 @@ Todos os materiais são escritos em Markdown, com fórmulas em LaTeX delimitadas
 git clone https://github.com/enthonyaraujo/data_transmission_systems.git
 ```
 
-O portal centralizado utiliza os mesmos arquivos Markdown, com fórmulas LaTeX, tabelas, diagramas, busca e índice de tópicos. O [Study Portal](https://github.com/enthonyaraujo/study-portal) sincroniza este repositório periodicamente. A publicação é mantida exclusivamente no Study Portal.
+O portal centralizado utiliza os mesmos arquivos Markdown, com fórmulas LaTeX, tabelas, diagramas, busca e índice de tópicos. O [Portal de Estudos](https://github.com/enthonyaraujo/eng-comp) sincroniza este repositório periodicamente. A publicação é mantida exclusivamente no Portal de Estudos.
 
 ## Critérios de consulta
 
